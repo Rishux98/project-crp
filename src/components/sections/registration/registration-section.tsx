@@ -11,14 +11,13 @@ import {
   registrationFormUrl,
   registrationIntro,
   registrationNotes,
-  registrationSteps,
 } from "@/data/registration";
 import { cn } from "@/lib/utils";
 
 const TBA = "To be announced";
 
-const earlyBirdDeadline = importantDates.find((d) =>
-  d.title.toLowerCase().includes("early bird")
+const registrationDeadline = importantDates.find((d) =>
+  d.title.toLowerCase().includes("last date of registration")
 );
 
 export function RegistrationSection({
@@ -33,133 +32,123 @@ export function RegistrationSection({
     <section id="registration" className="pb-20 sm:pb-28">
       <Container className="max-w-6xl">
         <SectionHeading
-          eyebrow="Join us"
-          title="Conference"
-          highlight="Registration"
+          eyebrow="Schedule & Registration"
+          title="Important Dates &"
+          highlight="Fees"
           description={registrationIntro}
           as={headingAs}
         />
 
-        {/* How to register: three steps joined by a line */}
-        <ol className="relative grid gap-8 sm:grid-cols-3 sm:gap-6">
-          <span
-            aria-hidden="true"
-            className="from-primary/30 via-brand-light to-primary/30 absolute top-6 right-[16.6%] left-[16.6%] hidden h-px bg-linear-to-r sm:block"
-          />
-          {registrationSteps.map((step, i) => (
-            <li key={step.title}>
-              <Reveal
-                from="zoom"
-                delay={i * 150}
-                className="flex flex-col items-center text-center"
-              >
-                <span className="bg-primary ring-sand relative flex size-12 items-center justify-center rounded-full text-lg font-semibold text-white shadow-md ring-8">
-                  {i + 1}
-                </span>
-                <span className="mt-4 font-semibold text-gray-900">
-                  {step.title}
-                </span>
-                <span className="mt-1 max-w-56 text-sm leading-relaxed text-gray-600">
-                  {step.description}
-                </span>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        <div className="grid items-start gap-6 lg:grid-cols-5">
+          {/* Important dates */}
+          <Reveal from="left" className="lg:col-span-2">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-sm">
+                <caption className="sr-only">Important dates</caption>
+                <thead className="bg-sand text-xs tracking-[0.14em] text-gray-500 uppercase">
+                  <tr>
+                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                      Information
+                    </th>
+                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                      Dates
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {importantDates.map((d) => (
+                    <tr
+                      key={d.title}
+                      className="hover:bg-primary/3 transition-colors"
+                    >
+                      <th
+                        scope="row"
+                        className="px-5 py-4 text-left font-normal text-gray-700"
+                      >
+                        {d.title}
+                      </th>
+                      <td className="text-primary px-5 py-4 font-semibold whitespace-nowrap">
+                        {d.label}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
 
-        {/* Fee categories */}
-        <ul className="mt-16 grid items-stretch gap-6 md:grid-cols-3">
-          {feeCategories.map(
-            (
-              { title, description, icon: Icon, earlyBird, regular, featured },
-              i
-            ) => (
-              <li key={title}>
-                <Reveal from="bottom" delay={i * 150} className="h-full">
-                  <article
-                    className={cn(
-                      "group relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 text-center transition-all duration-300 hover:-translate-y-1.5",
-                      featured
-                        ? "from-primary to-brand-hover border-transparent bg-linear-to-br text-white shadow-xl"
-                        : "border-gray-200 bg-white shadow-sm hover:shadow-xl"
-                    )}
+          {/* Registration fees */}
+          <Reveal from="right" delay={150} className="lg:col-span-3">
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full min-w-120 text-sm">
+                <caption className="sr-only">Registration fees</caption>
+                <thead className="bg-sand text-xs tracking-[0.14em] text-gray-500 uppercase">
+                  <tr>
+                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                      Category
+                    </th>
+                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                      Membership
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-5 py-4 text-center font-medium"
+                    >
+                      Offline
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-5 py-4 text-center font-medium"
+                    >
+                      Online
+                    </th>
+                  </tr>
+                </thead>
+                {feeCategories.map(({ title, igsMember, nonMember }) => (
+                  <tbody
+                    key={title}
+                    className="hover:bg-primary/3 border-t border-gray-100 transition-colors"
                   >
-                    <div
-                      className={cn(
-                        "mx-auto flex size-14 items-center justify-center rounded-xl transition-colors duration-300",
-                        featured
-                          ? "text-brand-light bg-white/10"
-                          : "bg-primary/8 text-primary group-hover:bg-primary group-hover:text-white"
-                      )}
-                    >
-                      <Icon className="size-7" />
-                    </div>
-                    <SubHeading
-                      className={cn(
-                        "mt-5 text-xl font-semibold tracking-tight",
-                        !featured && "text-gray-900"
-                      )}
-                    >
-                      {title}
-                    </SubHeading>
-                    <p
-                      className={cn(
-                        "mt-2 mb-6 text-sm leading-relaxed",
-                        featured ? "text-white/80" : "text-gray-600"
-                      )}
-                    >
-                      {description}
-                    </p>
-
-                    <dl
-                      className={cn(
-                        "mt-auto divide-y rounded-xl text-sm",
-                        featured
-                          ? "divide-white/15 bg-white/10"
-                          : "bg-sand divide-gray-200"
-                      )}
-                    >
-                      {[
-                        ["Early bird", earlyBird],
-                        ["Regular", regular],
-                      ].map(([label, amount]) => (
-                        <div
-                          key={label}
-                          className="flex items-center justify-between px-4 py-3"
-                        >
-                          <dt
-                            className={
-                              featured ? "text-white/75" : "text-gray-500"
-                            }
+                    {(
+                      [
+                        ["IGS Member", igsMember],
+                        ["Non-IGS Member", nonMember],
+                      ] as const
+                    ).map(([membership, fees], i) => (
+                      <tr key={membership}>
+                        {i === 0 && (
+                          <th
+                            scope="rowgroup"
+                            rowSpan={2}
+                            className="px-5 py-3.5 text-left align-middle font-medium text-gray-900"
                           >
-                            {label}
-                          </dt>
-                          <dd
-                            className={cn(
-                              amount
-                                ? "text-xl font-semibold"
-                                : "text-xs font-medium tracking-wide",
-                              featured
-                                ? "text-brand-light"
-                                : amount
-                                  ? "text-primary"
-                                  : "text-gray-400"
-                            )}
-                          >
-                            {amount ?? TBA}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </article>
-                </Reveal>
-              </li>
-            )
-          )}
-        </ul>
+                            {title}
+                          </th>
+                        )}
+                        <td className="px-5 py-3.5 text-gray-600">
+                          {membership}
+                        </td>
+                        <td className="text-primary px-5 py-3.5 text-center font-semibold whitespace-nowrap">
+                          {fees.offline}
+                        </td>
+                        <td className="text-primary px-5 py-3.5 text-center font-semibold whitespace-nowrap">
+                          {fees.online}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
+            <p className="mt-3 flex items-center gap-2 text-xs text-gray-500">
+              <span className="text-primary">•</span>
+              Registration fees include GST. IGS = Indian Geotechnical Society.
+            </p>
+          </Reveal>
+        </div>
 
         {/* Notes + payment details */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
           <Reveal from="left" className="h-full">
             <div className="h-full rounded-2xl border border-gray-200 bg-white p-7 shadow-sm sm:p-8">
               <SubHeading className="flex items-center gap-3 text-xl font-semibold tracking-tight text-gray-900">
@@ -235,12 +224,12 @@ export function RegistrationSection({
               <SubHeading className="text-brand-light text-2xl font-semibold tracking-tight">
                 Ready to register?
               </SubHeading>
-              {earlyBirdDeadline && (
+              {registrationDeadline && (
                 <p className="mt-2 flex items-center gap-2 text-white/90">
                   <CalendarClock className="text-brand-soft size-5" />
-                  Early bird registration closes on{" "}
+                  Last date of registration:{" "}
                   <strong className="font-semibold text-white">
-                    {earlyBirdDeadline.label}
+                    {registrationDeadline.label}
                   </strong>
                 </p>
               )}

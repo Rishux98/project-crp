@@ -1,57 +1,36 @@
-import { Briefcase, Building2, GraduationCap } from "lucide-react";
-
 import { siteConfig } from "@/config/site";
-import type {
-  FeeCategory,
-  PaymentDetail,
-  RegistrationStep,
-} from "@/types/registration";
+import type { FeeCategory, PaymentDetail } from "@/types/registration";
 
-// TODO: everything below is a draft — replace with the organising committee's
-// confirmed fees, notes, bank details and registration form link.
+// Fees and notes as given in the conference brochure.
+// TODO: add the bank details and the registration form link when available.
 
-export const registrationIntro = `Join researchers, engineers and practitioners at ${siteConfig.venue} for ${siteConfig.shortName} ${siteConfig.year}.`;
-
-export const registrationSteps: RegistrationStep[] = [
-  {
-    title: "Choose your category",
-    description: "Find the fee that applies to you below.",
-  },
-  {
-    title: "Pay the fee",
-    description: "Transfer the amount by bank transfer or UPI.",
-  },
-  {
-    title: "Submit the form",
-    description: "Fill in the registration form with your payment details.",
-  },
-];
+export const registrationIntro =
+  "The conference is open to all in Civil Engineering, Mining Engineering and related disciplines, including faculty members from academia and research institutes, universities and colleges, industry professionals and students.";
 
 export const feeCategories: FeeCategory[] = [
   {
-    title: "Student Delegates",
-    description: "Research scholars and students pursuing higher studies",
-    icon: GraduationCap,
+    title: "Students",
+    igsMember: { offline: "₹ 3,500", online: "₹ 2,500" },
+    nonMember: { offline: "₹ 4,000", online: "₹ 3,000" },
   },
   {
-    title: "Faculty Delegates",
-    description: "Academicians and faculty members from institutions",
-    icon: Briefcase,
-    featured: true,
+    title: "Academic / Research Professionals",
+    igsMember: { offline: "₹ 7,500", online: "₹ 5,500" },
+    nonMember: { offline: "₹ 8,000", online: "₹ 6,000" },
   },
   {
-    title: "Industry Delegates",
-    description: "Professionals from industry and organisations",
-    icon: Building2,
+    title: "Industry / Government Professionals",
+    igsMember: { offline: "₹ 9,500", online: "₹ 7,500" },
+    nonMember: { offline: "₹ 10,000", online: "₹ 8,000" },
   },
 ];
 
 export const registrationNotes: string[] = [
-  `Mode of participation: ${siteConfig.mode} (in person at ${siteConfig.venue} or online).`,
-  "Registration fees include the conference kit, working lunch and refreshments for in-person delegates.",
+  `Mode of participation: ${siteConfig.mode} — offline (in person at ${siteConfig.venue}) or online.`,
+  "The registration fees (offline mode) include the conference kit, refreshments, working lunch and gala dinner during the conference.",
   "Lodging and boarding are not included in the registration fee.",
-  "At least one author of each accepted paper must register for the paper to be published.",
-  "After payment, complete your registration using the registration form.",
+  "The registration fee includes GST.",
+  "IGS member fees apply to members of the Indian Geotechnical Society.",
 ];
 
 export const paymentDetails: PaymentDetail[] = [
