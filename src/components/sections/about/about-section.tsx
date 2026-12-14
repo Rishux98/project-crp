@@ -74,26 +74,29 @@ export function AboutSection() {
         </div>
 
         {/* About the Institution: mirrors the block above (photo left, text right) */}
-        <div className="mt-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal from="left" className="order-last lg:order-first">
-            <div className="relative">
+        <div className="mt-24 grid items-center gap-12 lg:grid-cols-5 lg:gap-16">
+          <Reveal
+            from="left"
+            className="order-last lg:order-first lg:col-span-2"
+          >
+            <div className="relative mx-auto max-w-md">
               <span
                 aria-hidden="true"
                 className="border-brand-light/60 absolute -inset-3 -z-10 rounded-3xl border"
               />
-              <div className="relative aspect-8/7 overflow-hidden rounded-2xl bg-gray-200 shadow-2xl">
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-gray-200 shadow-2xl">
                 <Image
                   src={institutionContent.image.src}
                   alt={institutionContent.image.alt}
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 28rem, 100vw"
                   className="object-cover"
                 />
               </div>
             </div>
           </Reveal>
 
-          <Reveal from="right" delay={150}>
+          <Reveal from="right" delay={150} className="lg:col-span-3">
             <p className="text-primary flex items-center gap-3 text-sm font-medium tracking-[0.25em] uppercase">
               <span className="bg-brand-light h-px w-10" />
               {institutionContent.eyebrow}
