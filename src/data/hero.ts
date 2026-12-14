@@ -19,24 +19,16 @@ export const heroActions: HeroAction[] = [
 
 export const heroSlides: ImageSlide[] = [
   {
-    src: "/images/hero/campus.webp",
-    alt: "NIT Rourkela main administrative building",
+    src: "/images/hero/nit-main-building.webp",
+    alt: "NIT Rourkela main building",
   },
   {
-    src: "/images/hero/event.webp",
-    alt: "Keynote address at NIT Rourkela",
+    src: "/images/hero/keynote.webp",
+    alt: "Address at a conference held at NIT Rourkela",
   },
   {
-    src: "/images/hero/delegates.webp",
-    alt: "Geotechnical slope stability field survey",
-  },
-  {
-    src: "/images/hero/image.png",
-    alt: "Conference delegates and faculty group photo",
-  },
-  {
-    src: "/images/hero/session.webp",
-    alt: "Technical session in the auditorium",
+    src: "/images/hero/group-photo.webp",
+    alt: "Group photo of faculty and delegates",
   },
 ];
 

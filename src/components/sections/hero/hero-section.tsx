@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { HeroMarquee } from "@/components/sections/hero/hero-marquee";
@@ -20,7 +20,6 @@ interface HeroFact {
 const facts: HeroFact[] = [
   { label: "Date", value: siteConfig.dates, icon: Calendar },
   { label: "Location", value: siteConfig.venue, icon: MapPin },
-  { label: "Mode", value: siteConfig.mode, icon: MonitorSmartphone },
 ];
 
 const actionClass: Record<HeroAction["variant"], string> = {
@@ -48,33 +47,42 @@ export function HeroSection() {
         <Container className="w-full max-w-none pt-24 pb-6 sm:pt-28 sm:pb-8 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
             {/* LEFT COLUMN: Unbolded Left-to-Middle Typography, Metadata & CTAs */}
-            <div className="lg:col-span-8 lg:-mt-2">
-              {/* Display Short Name + Main Title */}
-              <h1 className="font-heading font-normal tracking-tight">
-                <span className="block text-3xl leading-[1.1] font-normal tracking-tight text-[#F3C69F] sm:text-4xl lg:text-[3rem]">
-                  {siteConfig.shortName} {siteConfig.year}
+            <div className="max-w-4xl lg:col-span-9">
+              {/* Organiser line */}
+              <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.3em] text-[#E8C39E] uppercase sm:text-xs">
+                <span aria-hidden="true" className="h-px w-10 bg-[#E2B15B]" />
+                {siteConfig.organizer.department} · {siteConfig.venue}
+              </p>
+
+              {/* Short name (large) + full conference title */}
+              <h1 className="font-heading mt-5">
+                <span className="block text-5xl leading-none font-bold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+                  {siteConfig.shortName}{" "}
+                  <span className="from-brand-bright to-brand-light bg-linear-to-r bg-clip-text font-semibold text-transparent">
+                    {siteConfig.year}
+                  </span>
                 </span>
-                <span className="mt-1.5 block text-2xl leading-[1.16] font-normal text-white sm:text-3xl xl:text-[2.65rem]">
+                <span className="mt-4 block max-w-3xl text-xl leading-snug font-light text-white/90 sm:text-2xl lg:text-3xl">
                   {siteConfig.title}
                 </span>
               </h1>
 
               {/* Subtitle */}
-              <p className="mt-3 max-w-5xl text-base font-normal text-[#F5DEC6] sm:text-lg lg:text-xl">
+              <p className="mt-5 border-l-2 border-[#E2B15B] pl-4 text-sm font-medium tracking-[0.12em] text-[#F5DEC6] uppercase sm:text-base">
                 {siteConfig.subtitle}
               </p>
 
               {/* Description */}
-              <p className="mt-2.5 max-w-5xl text-base leading-relaxed font-normal text-[#EFE3DA] sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
                 {siteConfig.description}
               </p>
 
-              {/* Metadata Cards (Date, Location, Mode) */}
-              <dl className="mt-5 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3">
+              {/* Metadata Cards (Date, Location) */}
+              <dl className="mt-7 flex flex-wrap gap-3">
                 {facts.map(({ label, value, icon: Icon }) => (
                   <div
                     key={label}
-                    className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#2B1714]/80 p-3 backdrop-blur-md transition-colors hover:border-[#E8C39E]/45"
+                    className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-[#2B1714]/80 py-3 pr-6 pl-3 backdrop-blur-md transition-colors hover:border-[#E8C39E]/45 sm:w-auto"
                   >
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E8C39E]/30 bg-[#4A1B20]/80">
                       <Icon className="size-4 text-[#F3C69F]" />
