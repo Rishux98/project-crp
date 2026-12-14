@@ -3,54 +3,44 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
+import { cn } from "@/lib/utils";
 import type { ImageSlide } from "@/types/media";
 
-const HOLD_MS = 2000;
-const SLIDE_MS = 800;
+const INTERVAL_MS = 5000;
 
-// Full-bleed background slideshow: each slide holds, then slides left to the next.
-// A copy of the first slide is appended so the loop back to the start is seamless.
 export function HeroSlideshow({ slides }: { slides: ImageSlide[] }) {
-  const [index, setIndex] = useState(0);
-  const [animate, setAnimate] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
   const count = slides.length;
 
   useEffect(() => {
     if (count < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const id = setInterval(() => {
+    const timer = setInterval(() => {
       if (document.hidden) return;
-      setAnimate(true);
-      setIndex((i) => (i >= count ? 1 : i + 1));
-    }, HOLD_MS + SLIDE_MS);
-    return () => clearInterval(id);
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, INTERVAL_MS);
+
+    return () => clearInterval(timer);
   }, [count]);
 
   if (count === 0) return null;
 
-  // After sliding onto the copy of the first slide, jump back to the real one without animating.
-  const handleTransitionEnd = () => {
-    if (index === count) {
-      setAnimate(false);
-      setIndex(0);
-    }
-  };
-
-  const track = count > 1 ? [...slides, slides[0]] : slides;
-
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
-      <div
-        className="flex h-full"
-        style={{
-          transform: `translateX(-${index * 100}%)`,
-          transition: animate ? `transform ${SLIDE_MS}ms ease-in-out` : "none",
-        }}
-        onTransitionEnd={handleTransitionEnd}
-      >
-        {track.map((slide, i) => (
-          <div key={i} className="relative h-full w-full shrink-0">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 -z-30 overflow-hidden bg-[#1D0F0E]"
+    >
+      {slides.map((slide, i) => {
+        const isActive = i === activeIndex;
+        return (
+          <div
+            key={`${slide.src}-${i}`}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-1500 ease-in-out",
+              isActive ? "opacity-65" : "opacity-0"
+            )}
+          >
             <Image
               src={slide.src}
               alt=""
@@ -58,11 +48,14 @@ export function HeroSlideshow({ slides }: { slides: ImageSlide[] }) {
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
               sizes="100vw"
-              className="object-cover"
+              className={cn(
+                "object-cover object-center transition-transform duration-7000 ease-out",
+                isActive ? "scale-105" : "scale-100"
+              )}
             />
           </div>
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }

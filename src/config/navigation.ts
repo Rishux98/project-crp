@@ -1,14 +1,13 @@
 import type { FooterLinkGroup, NavLink } from "@/types/navigation";
 
-// Navbar links, in the same order as the reference (ICPCM) site.
-// "/#themes" (call for papers) and "/#dates" jump to those sections on the home page.
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "About us", href: "/#about" },
   { label: "Call for Papers", href: "/#themes" },
-  { label: "Speakers", href: "/speakers" },
-  { label: "Sponsorship", href: "/sponsorship" },
   { label: "Dates", href: "/#dates" },
   { label: "Schedule", href: "/schedule" },
+  { label: "Speakers", href: "/speakers" },
+  { label: "Sponsorship", href: "/sponsorship" },
   { label: "Committee", href: "/committee" },
   { label: "Publications", href: "/publications" },
   {
