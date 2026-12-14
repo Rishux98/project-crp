@@ -1,6 +1,5 @@
 // Conference-wide constants shared by the layout and pages.
-// TODO: confirm the year (name says 2027, brief said February 2026), the domain,
-// and add the real contact email/phone.
+// Details as given in the conference brochure (December 2026).
 
 const title = "National Conference on Resilient Practices in Slope Stability";
 const subtitle = "Geotechnical, Transportation and Mining Applications";
@@ -29,8 +28,9 @@ export const siteConfig = {
       "Department of Civil Engineering",
       "NIT Rourkela, Odisha 769008, India",
     ],
-    email: "info@example.org",
-    phone: "+91 00000 00000",
-    website: "www.crpslope2026nitrkl.org",
+    email: "crpslope2027@nitrkl.ac.in",
+    // No phone number published yet; it is hidden while null.
+    phone: null as string | null,
+    website: "crpslope2027.nitrkl.ac.in",
   },
 };

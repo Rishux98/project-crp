@@ -26,7 +26,7 @@ function toEmbedUrl(url: string) {
 
 // Deadlines that matter to authors (everything before registration).
 const authorDates = importantDates.filter(
-  (d) => !/registration|conference days/i.test(d.title)
+  (d) => !/registration|^conference$/i.test(d.title)
 );
 
 export function SubmissionSection({

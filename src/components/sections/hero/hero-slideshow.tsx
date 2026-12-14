@@ -29,7 +29,7 @@ export function HeroSlideshow({ slides }: { slides: ImageSlide[] }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-30 overflow-hidden bg-[#1D0F0E]"
+      className="absolute inset-0 -z-30 overflow-hidden bg-black"
     >
       {slides.map((slide, i) => {
         const isActive = i === activeIndex;

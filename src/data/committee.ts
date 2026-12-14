@@ -1,33 +1,54 @@
-import type { CommitteeGroup, CommitteeMember } from "@/types/committee";
+import type { CommitteeGroup } from "@/types/committee";
 
-const tba = (role?: string): CommitteeMember => ({
-  name: "To be announced",
-  role,
-});
-
-// TODO: replace the placeholders with the confirmed committee. Put square photos
-// (.webp, ~400×400, < 150 KB) in public/images/committee/ and set `photo`.
+// Organising committee as given in the conference brochure.
+// Put square photos (.webp, ~400×400, < 150 KB) in public/images/committee/ and set `photo`.
 export const committeeGroups: CommitteeGroup[] = [
   {
-    title: "Conference Core Committee",
+    title: "Patron",
     layout: "grid",
-    rows: [2, 3],
     members: [
-      tba("Chief Patron"),
-      tba("Conference Chairman"),
-      tba("Convenor"),
-      tba("Convenor"),
-      tba("Convenor"),
+      {
+        name: "Prof. K. Umamaheswar Rao",
+        role: "Patron",
+        affiliation: "Director, NIT Rourkela",
+      },
     ],
   },
   {
-    title: "Chief Advisors",
+    title: "Conference Chairs",
     layout: "grid",
-    members: [tba("Chief Advisor"), tba("Chief Advisor")],
+    members: [
+      {
+        name: "Prof. Kishanjit Kumar Khatua",
+        role: "Conference Chair",
+        affiliation: "NIT Rourkela",
+      },
+      {
+        name: "Prof. Chittaranjan Patra",
+        role: "Conference Chair",
+        affiliation: "NIT Rourkela",
+      },
+    ],
   },
   {
-    title: "Organizing Committee",
-    layout: "carousel",
-    members: Array.from({ length: 8 }, () => tba()),
+    title: "Conveners",
+    layout: "grid",
+    members: [
+      {
+        name: "Prof. Rabi Narayan Behera",
+        role: "Convener",
+        affiliation: "NIT Rourkela",
+      },
+      {
+        name: "Prof. Soukat Kumar Das",
+        role: "Convener",
+        affiliation: "NIT Rourkela",
+      },
+      {
+        name: "Prof. Aditya Kumar Das",
+        role: "Convener",
+        affiliation: "NIT Rourkela",
+      },
+    ],
   },
 ];

@@ -37,13 +37,18 @@ const channels: ContactChannel[] = [
     href: `mailto:${contact.email}`,
     copy: contact.email,
   },
-  {
-    label: "Phone",
-    icon: Phone,
-    lines: [contact.phone],
-    href: `tel:${contact.phone.replace(/\s/g, "")}`,
-    copy: contact.phone,
-  },
+  // Shown only once a phone number is published.
+  ...(contact.phone
+    ? [
+        {
+          label: "Phone",
+          icon: Phone,
+          lines: [contact.phone],
+          href: `tel:${contact.phone.replace(/\s/g, "")}`,
+          copy: contact.phone,
+        },
+      ]
+    : []),
   {
     label: "Website",
     icon: Globe,

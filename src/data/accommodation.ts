@@ -13,7 +13,7 @@ export const accommodationOptions: AccommodationOption[] = [
     location: "NIT Rourkela Campus",
     icon: Building2,
     description:
-      "A limited number of rooms are available in the Institute Guest House on a sharing basis. Early booking is recommended.",
+      "A limited number of rooms are available in the Institute Guest House on a sharing basis.",
     details: [
       { label: "Distance to venue", value: "Walking distance" },
       { label: "Tariff" },
@@ -26,7 +26,7 @@ export const accommodationOptions: AccommodationOption[] = [
     location: "Rourkela City",
     icon: Hotel,
     description:
-      "Several good hotels are available in Rourkela city. Participants can book directly, in advance, with prior confirmation.",
+      "Some good hotels are available in the city, which can be booked in advance under prior confirmation/intimation.",
     details: [
       { label: "Distance to venue", value: "≈ 5–10 km" },
       { label: "Tariff", value: "Varies by hotel" },

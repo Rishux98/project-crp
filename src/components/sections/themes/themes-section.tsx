@@ -14,11 +14,15 @@ export function ThemesSection() {
           description={themesIntro}
         />
 
-        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Centred rows of three, so an odd last row sits in the middle */}
+        <ul className="flex flex-wrap justify-center gap-6">
           {conferenceThemes.map(({ title, icon: Icon, topics }, i) => (
-            <li key={title}>
+            <li
+              key={title}
+              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+            >
               {/* Cards pop in one after another, left to right */}
-              <Reveal from="zoom" delay={(i % 4) * 120} className="h-full">
+              <Reveal from="zoom" delay={(i % 3) * 120} className="h-full">
                 <article className="group hover:border-primary/30 relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                   {/* Accent bar that grows across the top on hover */}
                   <span
