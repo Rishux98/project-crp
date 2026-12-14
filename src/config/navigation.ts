@@ -4,7 +4,7 @@ export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/#about" },
   { label: "Call for Papers", href: "/#themes" },
-  { label: "Dates", href: "/#dates" },
+  { label: "Dates", href: "/dates" },
   { label: "Schedule", href: "/schedule" },
   { label: "Speakers", href: "/speakers" },
   { label: "Sponsorship", href: "/sponsorship" },
@@ -33,7 +33,7 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     links: [
       { label: "About Conference", href: "/#about" },
       { label: "Call for Papers", href: "/#themes" },
-      { label: "Important Dates", href: "/#dates" },
+      { label: "Important Dates", href: "/dates" },
       { label: "Sponsorship", href: "/sponsorship" },
     ],
   },

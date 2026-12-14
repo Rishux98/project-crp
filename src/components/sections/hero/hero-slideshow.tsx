@@ -50,7 +50,7 @@ export function HeroSlideshow({ slides }: { slides: ImageSlide[] }) {
               sizes="100vw"
               className={cn(
                 "object-cover object-center transition-transform duration-7000 ease-out",
-                isActive ? "scale-105" : "scale-100"
+                isActive ? "scale-[1.03]" : "scale-100"
               )}
             />
           </div>

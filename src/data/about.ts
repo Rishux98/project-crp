@@ -40,13 +40,15 @@ export const institutionContent: InstitutionContent = {
   eyebrow: "Our host",
   headingPrefix: "About the",
   headingHighlight: "Institution",
+  name: "NIT Rourkela",
+  nameCaption: "Rourkela, Odisha",
   paragraphs: [
     "National Institute of Technology Rourkela is one of the premier national level institutions for technical education in the country and is funded by the Government of India. NIT Rourkela has a rich legacy of more than sixty dedicated years of service to the nation and is the pride of Odisha.",
     "The main objective of the Institute is to produce quality engineers and scientists at graduate and post-graduate levels in various branches of engineering, science and social science. Excellence in teaching and high-quality research are the pillars on which the Institute is built.",
     "Today, NIT Rourkela is a highly prestigious institute with a reputation for excellence in research, consultancy and education at undergraduate, postgraduate and doctoral levels. It is passionately committed to making our country a world leader in technology and science and to inculcating this commitment among all its students.",
   ],
   image: {
-    src: "/images/hero/campus.webp",
+    src: "/images/hero/nit-main-building.webp",
     alt: "Main building of NIT Rourkela",
   },
   action: { label: "Visit NIT Rourkela", href: "https://www.nitrkl.ac.in/" },
