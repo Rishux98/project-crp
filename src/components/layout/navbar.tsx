@@ -5,7 +5,7 @@ import { MobileDrawer } from "@/components/layout/mobile-drawer";
 import { NavbarFrame } from "@/components/layout/navbar-frame";
 import { Container } from "@/components/shared/container";
 import { SiteLogo } from "@/components/shared/site-logo";
-import { navLinks, registerLink } from "@/config/navigation";
+import { navLinks } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 const linkClass =
@@ -15,11 +15,12 @@ export function Navbar() {
   return (
     <NavbarFrame
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-200",
-        // Glassy light bar on standard pages
-        "border-b border-gray-200/70 bg-white/75 backdrop-blur-md backdrop-saturate-150",
-        // Glassy warm espresso gradient over hero
-        "on-hero:border-white/10 on-hero:bg-[#1D0F0E]/70 on-hero:from-[#1D0F0E]/80 on-hero:via-[#2B1714]/65 on-hero:to-[#1D0F0E]/35 on-hero:bg-linear-to-b on-hero:backdrop-blur-md on-hero:backdrop-saturate-150"
+        // Sticky on normal pages; fixed on hero pages so it floats over the photo
+        "sticky top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 data-hero-page:fixed",
+        // Solid white bar on standard pages and once the hero is scrolled past
+        "border-b border-gray-200/80 bg-white shadow-sm",
+        // At the top of the hero: no background, just a faint shade for legibility
+        "on-hero:border-transparent on-hero:bg-transparent on-hero:shadow-none on-hero:bg-linear-to-b on-hero:bg-origin-border on-hero:from-black/45 on-hero:to-transparent"
       )}
     >
       <Container className="flex h-20 max-w-none items-center justify-between gap-4 lg:px-8">
@@ -60,24 +61,9 @@ export function Navbar() {
           )}
         </nav>
 
-        {/* Right actions: Desktop CTA + Mobile CTA & Drawer */}
-        <div className="flex items-center gap-2.5">
-          <Link
-            href={registerLink.href}
-            className="on-hero:border-[#A83242] on-hero:bg-[#7D1D2B]/90 on-hero:hover:bg-[#932334] bg-primary hover:bg-brand-hover hidden rounded-lg border border-transparent px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors xl:inline-flex"
-          >
-            {registerLink.label}
-          </Link>
-
-          <div className="flex items-center gap-2 xl:hidden">
-            <MobileDrawer />
-            <Link
-              href={registerLink.href}
-              className="on-hero:border-[#A83242] on-hero:bg-[#7D1D2B]/90 on-hero:hover:bg-[#932334] bg-primary hover:bg-brand-hover rounded-lg border border-transparent px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition-colors sm:text-sm"
-            >
-              Register
-            </Link>
-          </div>
+        {/* Mobile / tablet menu */}
+        <div className="xl:hidden">
+          <MobileDrawer />
         </div>
       </Container>
     </NavbarFrame>
