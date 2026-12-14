@@ -1,26 +1,32 @@
 import type { PublicationOutlet } from "@/types/publications";
 
-// TODO: replace with the confirmed publisher/journal once announced, e.g.
-// mention: "Conference proceedings (Springer)", badge: "Springer",
-// and add cover images to public/images/publications/.
+// From the conference brochure: publishers are still being finalised.
+// TODO: when confirmed, set the badge (e.g. "Springer") and add cover images
+// to public/images/publications/.
 export const publicationOutlets: PublicationOutlet[] = [
   {
-    title: "Journal Special Issue",
-    badge: "Journal to be announced",
-    mention: "a special issue of a reputed peer-reviewed journal",
-    coverKicker: "Special Issue",
+    title: "Book Chapters",
+    badge: "Publisher to be announced",
+    mention: "book chapters",
+    coverKicker: "Book Chapters from the",
   },
   {
     title: "Conference Proceedings",
     badge: "Publisher to be announced",
-    mention: "the conference proceedings",
+    mention: "conference proceedings",
     coverKicker: "Proceedings of the",
+  },
+  {
+    title: "Journal Special Issue",
+    badge: "Journal to be announced",
+    mention: "a journal special issue",
+    coverKicker: "Special Issue",
   },
 ];
 
 // Sentence above the cards; the outlets' `mention`s are inserted (highlighted) at the end.
 export const publicationsStatement = {
-  before:
-    "Selected manuscripts, based on their quality as determined by the conference technical committee, will be published in",
-  after: "subject to acceptance after peer review.",
+  before: "The Organising Committee is in contact with possible publishers for",
+  // Starts with the punctuation that ends the list of outlets.
+  after: ". Updates will be shared soon.",
 };

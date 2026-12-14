@@ -1,99 +1,68 @@
 import {
-  ChartSpline,
-  Layers,
-  MountainSnow,
+  BrainCircuit,
+  FlaskConical,
   Pickaxe,
   Radar,
   Route,
-  Sprout,
-  TriangleAlert,
 } from "lucide-react";
 
 import type { ConferenceTheme } from "@/types/themes";
 
-// TODO: draft list — get the final themes approved by the organising committee.
+// Themes as given in the conference brochure.
 export const themesIntro =
-  "The themes of the conference focus on resilient and sustainable practices in slope stability, and include, but are not limited to, the following.";
+  "Academicians, researchers and practising professionals are invited to submit extended abstracts on the following themes and related topics. The conference will cover, but is not limited to, these broad themes.";
 
 export const conferenceThemes: ConferenceTheme[] = [
   {
-    title: "Slope Stability Analysis and Modelling",
-    icon: ChartSpline,
-    topics: [
-      "Limit equilibrium and finite element methods",
-      "Probabilistic and reliability-based analysis",
-      "Numerical modelling (FEM, DEM, MPM)",
-      "Seismic and rainfall-induced slope failures",
-    ],
-  },
-  {
-    title: "Landslide Hazard, Risk and Early Warning",
-    icon: TriangleAlert,
-    topics: [
-      "Landslide susceptibility and hazard mapping",
-      "Remote sensing, GIS, InSAR and LiDAR",
-      "Early warning systems",
-      "Risk assessment and disaster management",
-    ],
-  },
-  {
-    title: "Slope Stabilisation and Ground Improvement",
-    icon: Layers,
-    topics: [
-      "Retaining structures, soil nailing and anchors",
-      "Geosynthetics and reinforced soil slopes",
-      "Surface and sub-surface drainage measures",
-      "Bio-engineering and vegetative stabilisation",
-    ],
-  },
-  {
-    title: "Slopes in Transportation Infrastructure",
+    title: "Stability of Road Embankments and Tailing Dams",
     icon: Route,
     topics: [
-      "Highway and railway cut slopes and embankments",
-      "Hill road design and construction",
-      "Embankments on soft and problematic soils",
-      "Rockfall protection along transport corridors",
+      "Slope stability, settlement and deformation of embankments and tailing dams",
+      "Geotechnical characterization and behaviour of soils and tailings",
+      "Seepage, pore-water pressure and groundwater effects",
+      "Static, seismic and rainfall-induced instability",
     ],
   },
   {
-    title: "Mining and Open-Pit Slope Engineering",
+    title: "Overburden Dumps, Mine Waste and Open-Pit Slopes",
     icon: Pickaxe,
     topics: [
-      "Open-pit slope design and optimisation",
-      "Overburden dump and waste-pile stability",
-      "Tailings dam stability",
-      "Blast-induced vibration effects on slopes",
+      "Stability of overburden dumps, waste dumps and mine slopes",
+      "Bench, inter-ramp and overall slope stability",
+      "Rock mass characterization and structural geological controls",
+      "Groundwater, blasting, rockfall and landslide effects",
+      "Dump and mine-slope optimization, stabilization and closure",
     ],
   },
   {
-    title: "Rock Slope Engineering",
-    icon: MountainSnow,
+    title: "Experimental Investigations and Numerical Modelling",
+    icon: FlaskConical,
     topics: [
-      "Rock mass characterisation and classification",
-      "Kinematic and structurally controlled failures",
-      "Rockfall analysis and mitigation",
-      "Weathering and long-term degradation",
+      "Laboratory characterization of soil, rock, tailings and mine waste",
+      "Triaxial, direct shear, consolidation, cyclic and unsaturated soil testing",
+      "Particle crushing, degradation and large-scale/physical modelling",
+      "FEM, FDM, DEM and limit equilibrium methods",
     ],
   },
   {
-    title: "Monitoring, Instrumentation and Digital Technologies",
+    title:
+      "Climate Resilience, Monitoring, Risk Management and Emerging Geotechnical Practices",
     icon: Radar,
     topics: [
-      "Inclinometers, piezometers and field instrumentation",
-      "Drones, photogrammetry and terrestrial scanning",
-      "IoT sensors and real-time monitoring",
-      "AI, machine learning and digital twins",
+      "Climate change, extreme rainfall, flooding, groundwater fluctuations and seismic hazards",
+      "Geotechnical monitoring, remote sensing and early-warning systems",
+      "Risk assessment, reliability, disaster management and safety standards, regulatory frameworks, emergency response and forensic geotechnics",
+      "Innovative technologies, field case studies and emerging practices in resilient geotechnical engineering",
     ],
   },
   {
-    title: "Climate Resilience and Sustainable Practices",
-    icon: Sprout,
+    title: "AI, Digital Geotechnics and Sustainable Solutions",
+    icon: BrainCircuit,
     topics: [
-      "Climate change and extreme rainfall impacts",
-      "Nature-based and eco-friendly solutions",
-      "Case histories and lessons from failures",
-      "Codes, guidelines and policy frameworks",
+      "Artificial intelligence and machine learning for slope stability and risk prediction",
+      "Sustainable slope stabilization and ground improvement",
+      "Geosynthetics, innovative reinforcement and nature-based solutions",
+      "Mine-waste reuse, low-carbon construction and sustainable mine closure",
     ],
   },
 ];

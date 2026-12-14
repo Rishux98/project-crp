@@ -31,13 +31,12 @@ export function PublicationsSection({
             {publicationsStatement.before}{" "}
             {publicationOutlets.map((outlet, i) => (
               <Fragment key={outlet.title}>
-                {i > 0 &&
-                  (i === publicationOutlets.length - 1 ? " and " : ", ")}
+                {i > 0 && (i === publicationOutlets.length - 1 ? " or " : ", ")}
                 <strong className="text-primary font-semibold">
                   {outlet.mention}
                 </strong>
               </Fragment>
-            ))}{" "}
+            ))}
             {publicationsStatement.after}
           </p>
         </Reveal>

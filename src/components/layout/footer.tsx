@@ -110,15 +110,17 @@ export function Footer() {
                   {contact.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className={iconClass} />
-                <a
-                  href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                  className="hover:text-brand-light transition-colors"
-                >
-                  {contact.phone}
-                </a>
-              </li>
+              {contact.phone && (
+                <li className="flex items-center gap-3">
+                  <Phone className={iconClass} />
+                  <a
+                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                    className="hover:text-brand-light transition-colors"
+                  >
+                    {contact.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-center gap-3">
                 <Globe2 className={iconClass} />
                 <span className="break-all">{contact.website}</span>
