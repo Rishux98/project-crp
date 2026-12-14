@@ -11,11 +11,6 @@ export const heroActions: HeroAction[] = [
     live: submissionFormUrl !== null,
   },
   {
-    label: "Conference Schedule",
-    href: "/schedule",
-    variant: "brown",
-  },
-  {
     label: "Register Now",
     href: "/register",
     variant: "light",
@@ -44,8 +39,6 @@ export const heroSlides: ImageSlide[] = [
     alt: "Technical session in the auditorium",
   },
 ];
-
-export const heroGalleryPreview: ImageSlide[] = heroSlides.slice(1, 5);
 
 export const photoGalleryHref = "#";
 

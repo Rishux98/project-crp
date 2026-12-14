@@ -1,25 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  Calendar,
-  Images,
-  MapPin,
-  MonitorSmartphone,
-} from "lucide-react";
+import { ArrowRight, Calendar, MapPin, MonitorSmartphone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { HeroMarquee } from "@/components/sections/hero/hero-marquee";
 import { HeroSlideshow } from "@/components/sections/hero/hero-slideshow";
 import { Container } from "@/components/shared/container";
 import { siteConfig } from "@/config/site";
-import {
-  heroActions,
-  heroGalleryPreview,
-  heroSlides,
-  photoGalleryHref,
-} from "@/data/hero";
+import { heroActions, heroSlides } from "@/data/hero";
 import type { HeroAction } from "@/types/hero";
 import { cn } from "@/lib/utils";
 
@@ -45,39 +32,25 @@ const actionClass: Record<HeroAction["variant"], string> = {
     "border-white/75 bg-white text-[#241210] font-medium shadow-lg shadow-black/20 hover:bg-[#F7EFEA]",
 };
 
-const isExternal = photoGalleryHref.startsWith("http");
-
 export function HeroSection() {
   return (
-    <section className="flex min-h-svh flex-col bg-[#1D0F0E] lg:h-svh lg:min-h-[620px]">
+    <section className="flex min-h-svh flex-col bg-black lg:h-svh lg:min-h-[620px]">
       <div className="relative isolate flex flex-1 items-center overflow-hidden">
         {/* 1. Crossfading Campus & Event Background */}
         <HeroSlideshow slides={heroSlides} />
 
-        {/* 2. Warm Espresso Brown & Crimson Gradient Wash */}
+        {/* 2. Neutral dark shade so the text stays readable over the photos */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-linear-to-r from-[#1D0F0E]/90 via-[#2A1513]/70 to-[#1D0F0E]/45"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_85%,rgba(125,29,43,0.32),transparent_55%)]"
+          className="absolute inset-0 -z-20 bg-linear-to-r from-black/60 via-black/35 to-black/10"
         />
 
-        <Container className="w-full max-w-none pt-16 pb-6 sm:pt-20 sm:pb-8 lg:px-8">
+        <Container className="w-full max-w-none pt-24 pb-6 sm:pt-28 sm:pb-8 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
             {/* LEFT COLUMN: Unbolded Left-to-Middle Typography, Metadata & CTAs */}
             <div className="lg:col-span-8 lg:-mt-2">
-              {/* Eyebrow Pill */}
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E8C39E]/40 bg-[#3B1E19]/80 px-3.5 py-1.5 backdrop-blur-sm">
-                <Award className="size-3.5 shrink-0 text-[#E8C39E]" />
-                <span className="truncate text-[11px] font-medium tracking-[0.16em] text-[#F5DEC6] uppercase sm:text-xs">
-                  {siteConfig.title}
-                </span>
-              </div>
-
               {/* Display Short Name + Main Title */}
-              <h1 className="font-heading mt-3 font-normal tracking-tight">
+              <h1 className="font-heading font-normal tracking-tight">
                 <span className="block text-3xl leading-[1.1] font-normal tracking-tight text-[#F3C69F] sm:text-4xl lg:text-[3rem]">
                   {siteConfig.shortName} {siteConfig.year}
                 </span>
@@ -151,96 +124,6 @@ export function HeroSection() {
                   );
                 })}
               </div>
-            </div>
-
-            {/* RIGHT COLUMN (DESKTOP): Editorial Staggered Gallery Collage */}
-            <div className="hidden lg:col-span-4 lg:block">
-              <div className="relative mx-auto max-w-sm">
-                {/* Decorative Warm Border Accent */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-3 rounded-2xl border border-[#E8C39E]/25 bg-linear-to-br from-[#7D1D2B]/15 to-transparent"
-                />
-
-                <div className="relative grid grid-cols-2 gap-3.5">
-                  {heroGalleryPreview.slice(0, 4).map((photo, idx) => (
-                    <div
-                      key={photo.src}
-                      className={cn(
-                        "group relative overflow-hidden rounded-xl border border-white/20 bg-[#2B1714] shadow-xl",
-                        idx === 0 || idx === 3 ? "aspect-4/3" : "aspect-square",
-                        idx === 1 && "translate-y-4",
-                        idx === 2 && "-translate-y-2"
-                      )}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 1280px) 20vw, 220px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-[#1D0F0E]/60 via-transparent to-transparent" />
-                    </div>
-                  ))}
-
-                  {/* Floating Date Pill */}
-                  <div className="pointer-events-none absolute top-1/2 -left-5 -translate-y-1/2 rounded-xl border border-[#E8C39E]/45 bg-[#2B1714]/95 px-3 py-2 text-center shadow-xl backdrop-blur-md">
-                    <span className="block text-xs font-medium text-[#F3C69F]">
-                      19–21
-                    </span>
-                    <span className="block text-[10px] font-normal tracking-wider text-white uppercase">
-                      FEB 2027
-                    </span>
-                  </div>
-
-                  {/* Photo Gallery Action Pill */}
-                  <a
-                    href={photoGalleryHref}
-                    {...(isExternal && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
-                    className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-[#241210]/85 px-3 py-1.5 text-xs font-normal text-white shadow-lg backdrop-blur-md transition-colors hover:border-[#E8C39E] hover:text-[#F3C69F]"
-                  >
-                    <Images className="size-3.5 text-[#F3C69F]" />
-                    <span>Photo Gallery</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* MOBILE & TABLET GALLERY PREVIEW CARD */}
-            <div className="lg:hidden">
-              <a
-                href={photoGalleryHref}
-                {...(isExternal && {
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                })}
-                className="group relative block overflow-hidden rounded-2xl border border-white/20 bg-[#2B1714] shadow-xl"
-              >
-                <div className="grid grid-cols-2 gap-1">
-                  {heroGalleryPreview.slice(0, 2).map((photo) => (
-                    <div key={photo.src} className="relative aspect-16/10">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="50vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  ))}
-                </div>
-                <div className="absolute inset-0 bg-linear-to-t from-[#1D0F0E]/70 via-transparent to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#241210]/90 px-4 py-2 text-xs font-normal text-white shadow-lg backdrop-blur-md">
-                    <Images className="size-4 text-[#F3C69F]" />
-                    Photo Gallery
-                  </span>
-                </div>
-              </a>
             </div>
           </div>
         </Container>
