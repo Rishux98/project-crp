@@ -15,6 +15,9 @@ export interface InstitutionContent {
   eyebrow: string;
   headingPrefix: string;
   headingHighlight: string;
+  // Shown large above the photo
+  name: string;
+  nameCaption: string;
   paragraphs: string[];
   image: { src: string; alt: string };
   action: NavLink;
