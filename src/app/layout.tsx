@@ -28,9 +28,22 @@ export const metadata: Metadata = {
     template: `%s | ${siteTitle}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "CRP SLOPE 2027",
+    "slope stability conference",
+    "geotechnical engineering conference",
+    "mining and slope stability",
+    "tailing dam stability",
+    "NIT Rourkela",
+    "geotechnical research",
+  ],
   openGraph: {
     siteName: `${siteConfig.shortName} ${siteConfig.year}`,
     type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
