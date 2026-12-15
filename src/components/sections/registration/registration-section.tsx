@@ -41,16 +41,22 @@ export function RegistrationSection({
 
         <div className="grid items-start gap-6 lg:grid-cols-5">
           {/* Important dates */}
-          <Reveal from="left" className="lg:col-span-2">
+          <Reveal from="left" className="min-w-0 lg:col-span-2">
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full text-sm">
                 <caption className="sr-only">Important dates</caption>
                 <thead className="bg-sand text-xs tracking-[0.14em] text-gray-500 uppercase">
                   <tr>
-                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="px-3 py-4 text-left font-medium sm:px-5"
+                    >
                       Information
                     </th>
-                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="px-3 py-4 text-left font-medium sm:px-5"
+                    >
                       Dates
                     </th>
                   </tr>
@@ -63,11 +69,11 @@ export function RegistrationSection({
                     >
                       <th
                         scope="row"
-                        className="px-5 py-4 text-left font-normal text-gray-700"
+                        className="px-3 py-4 text-left font-normal text-gray-700 sm:px-5"
                       >
                         {d.title}
                       </th>
-                      <td className="text-primary px-5 py-4 font-semibold whitespace-nowrap">
+                      <td className="text-primary px-3 py-4 font-semibold min-[360px]:whitespace-nowrap sm:px-5">
                         {d.label}
                       </td>
                     </tr>
@@ -78,27 +84,33 @@ export function RegistrationSection({
           </Reveal>
 
           {/* Registration fees */}
-          <Reveal from="right" delay={150} className="lg:col-span-3">
+          <Reveal from="right" delay={150} className="min-w-0 lg:col-span-3">
             <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
-              <table className="w-full min-w-120 text-sm">
+              <table className="w-full text-sm">
                 <caption className="sr-only">Registration fees</caption>
                 <thead className="bg-sand text-xs tracking-[0.14em] text-gray-500 uppercase">
                   <tr>
-                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="hidden px-5 py-4 text-left font-medium sm:table-cell"
+                    >
                       Category
                     </th>
-                    <th scope="col" className="px-5 py-4 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="px-3 py-4 text-left font-medium sm:px-5"
+                    >
                       Membership
                     </th>
                     <th
                       scope="col"
-                      className="px-5 py-4 text-center font-medium"
+                      className="px-3 py-4 text-center font-medium sm:px-5"
                     >
                       Offline
                     </th>
                     <th
                       scope="col"
-                      className="px-5 py-4 text-center font-medium"
+                      className="px-3 py-4 text-center font-medium sm:px-5"
                     >
                       Online
                     </th>
@@ -109,6 +121,16 @@ export function RegistrationSection({
                     key={title}
                     className="hover:bg-primary/3 border-t border-gray-100 transition-colors"
                   >
+                    {/* Phones: category on its own row, so the prices fit without scrolling */}
+                    <tr className="sm:hidden">
+                      <th
+                        scope="rowgroup"
+                        colSpan={3}
+                        className="px-3 pt-4 pb-1 text-left font-semibold text-gray-900"
+                      >
+                        {title}
+                      </th>
+                    </tr>
                     {(
                       [
                         ["IGS Member", igsMember],
@@ -120,18 +142,18 @@ export function RegistrationSection({
                           <th
                             scope="rowgroup"
                             rowSpan={2}
-                            className="px-5 py-3.5 text-left align-middle font-medium text-gray-900"
+                            className="hidden px-5 py-3.5 text-left align-middle font-medium text-gray-900 sm:table-cell"
                           >
                             {title}
                           </th>
                         )}
-                        <td className="px-5 py-3.5 text-gray-600">
+                        <td className="px-3 py-3 text-gray-600 sm:px-5 sm:py-3.5">
                           {membership}
                         </td>
-                        <td className="text-primary px-5 py-3.5 text-center font-semibold whitespace-nowrap">
+                        <td className="text-primary px-3 py-3 text-center font-semibold whitespace-nowrap sm:px-5 sm:py-3.5">
                           {fees.offline}
                         </td>
-                        <td className="text-primary px-5 py-3.5 text-center font-semibold whitespace-nowrap">
+                        <td className="text-primary px-3 py-3 text-center font-semibold whitespace-nowrap sm:px-5 sm:py-3.5">
                           {fees.online}
                         </td>
                       </tr>
@@ -140,7 +162,7 @@ export function RegistrationSection({
                 ))}
               </table>
             </div>
-            <p className="mt-3 flex items-center gap-2 text-xs text-gray-500">
+            <p className="mt-3 flex items-start gap-2 text-xs text-gray-500">
               <span className="text-primary">•</span>
               Registration fees include GST. IGS = Indian Geotechnical Society.
             </p>
@@ -150,7 +172,7 @@ export function RegistrationSection({
         {/* Notes + payment details */}
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           <Reveal from="left" className="h-full">
-            <div className="h-full rounded-2xl border border-gray-200 bg-white p-7 shadow-sm sm:p-8">
+            <div className="h-full rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
               <SubHeading className="flex items-center gap-3 text-xl font-semibold tracking-tight text-gray-900">
                 <span className="bg-primary/8 text-primary flex size-10 items-center justify-center rounded-lg">
                   <Info className="size-5" />
@@ -175,7 +197,7 @@ export function RegistrationSection({
           </Reveal>
 
           <Reveal from="right" delay={150} className="h-full">
-            <div className="h-full rounded-2xl border border-gray-200 bg-white p-7 shadow-sm sm:p-8">
+            <div className="h-full rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
               <SubHeading className="flex items-center gap-3 text-xl font-semibold tracking-tight text-gray-900">
                 <span className="bg-primary/8 text-primary flex size-10 items-center justify-center rounded-lg">
                   <Landmark className="size-5" />
@@ -219,18 +241,20 @@ export function RegistrationSection({
 
         {/* Call to action */}
         <Reveal delay={100} className="mt-16">
-          <div className="from-primary to-brand-hover flex flex-col items-start justify-between gap-6 rounded-2xl bg-linear-to-r p-8 shadow-xl sm:p-10 md:flex-row md:items-center">
+          <div className="from-primary to-brand-hover flex flex-col items-start justify-between gap-6 rounded-2xl bg-linear-to-r p-6 shadow-xl sm:p-10 md:flex-row md:items-center">
             <div>
               <SubHeading className="text-brand-light text-2xl font-semibold tracking-tight">
                 Ready to register?
               </SubHeading>
               {registrationDeadline && (
-                <p className="mt-2 flex items-center gap-2 text-white/90">
-                  <CalendarClock className="text-brand-soft size-5" />
-                  Last date of registration:{" "}
-                  <strong className="font-semibold text-white">
-                    {registrationDeadline.label}
-                  </strong>
+                <p className="mt-2 flex items-start gap-2 text-white/90">
+                  <CalendarClock className="text-brand-soft mt-0.5 size-5 shrink-0" />
+                  <span>
+                    Last date of registration:{" "}
+                    <strong className="font-semibold whitespace-nowrap text-white">
+                      {registrationDeadline.label}
+                    </strong>
+                  </span>
                 </p>
               )}
             </div>

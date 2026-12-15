@@ -104,7 +104,7 @@ export function ZoomCarousel({
       </div>
 
       {count > 1 && (
-        <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
+        <div className="absolute inset-x-0 bottom-1 flex justify-center">
           {items.map((_, i) => (
             <button
               key={i}
@@ -114,11 +114,18 @@ export function ZoomCarousel({
                 setAnimate(true);
                 setIndex(i);
               }}
-              className={cn(
-                "h-2 rounded-full bg-white/70 shadow transition-all",
-                i === activeDot ? "w-6 bg-white" : "w-2 hover:bg-white"
-              )}
-            />
+              // Padding makes the small dot easy to tap
+              className="group/dot px-2 py-3"
+            >
+              <span
+                className={cn(
+                  "block h-2 rounded-full bg-white/70 shadow transition-all",
+                  i === activeDot
+                    ? "w-6 bg-white"
+                    : "w-2 group-hover/dot:bg-white"
+                )}
+              />
+            </button>
           ))}
         </div>
       )}

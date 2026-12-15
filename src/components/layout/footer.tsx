@@ -14,7 +14,7 @@ import { siteConfig } from "@/config/site";
 import { venueInfo, venueMapUrls } from "@/data/venue";
 
 const headingClass =
-  "text-brand-soft mb-5 flex items-center gap-3 text-sm font-medium tracking-[0.18em] uppercase after:bg-brand-light/40 after:h-px after:w-8";
+  "text-brand-soft mb-5 flex items-center gap-3 text-sm font-medium tracking-[0.12em] whitespace-nowrap uppercase sm:tracking-[0.18em] md:tracking-[0.12em] xl:tracking-[0.14em] after:bg-brand-light/40 after:h-px after:w-8";
 const iconClass = "text-brand-light size-4 shrink-0";
 
 export function Footer() {
@@ -29,9 +29,9 @@ export function Footer() {
       />
 
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-12 xl:gap-8">
           {/* Brand */}
-          <div className="space-y-5 lg:col-span-3">
+          <div className="space-y-5 xl:col-span-3">
             <SiteLogo tone="light" variant="full" />
             <div className="border-brand-light/60 border-l-2 pl-3 text-sm leading-relaxed">
               <p className="text-white">{organizer.department}</p>
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
 
           {/* Link groups, side by side */}
-          <div className="grid grid-cols-2 gap-6 lg:col-span-3">
+          <div className="grid grid-cols-2 gap-6 xl:col-span-3">
             {footerLinkGroups.map((group) => (
               <div key={group.title}>
                 <h2 className={headingClass}>{group.title}</h2>
@@ -65,7 +65,7 @@ export function Footer() {
           </div>
 
           {/* Location map */}
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <h2 className={headingClass}>Location Map</h2>
             <div className="relative h-48 overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
               <iframe
@@ -88,7 +88,7 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <h2 className={headingClass}>Contact</h2>
             <ul className="space-y-3.5 text-sm">
               <li className="flex items-start gap-3">

@@ -57,7 +57,7 @@ export function VenueSection({
                 />
               </div>
 
-              <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6 lg:flex-col lg:items-start">
                 <div className="flex gap-4">
                   <span className="bg-primary flex size-11 shrink-0 items-center justify-center rounded-full text-white shadow-md">
                     <MapPin className="size-5" />
@@ -166,11 +166,11 @@ export function VenueSection({
 
                       <div className="mt-auto">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-primary text-2xl font-light tracking-tight">
+                          <span className="text-primary text-2xl font-light tracking-tight whitespace-nowrap">
                             ~{distanceKm}
                             <span className="ml-1 text-sm font-medium">km</span>
                           </span>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs whitespace-nowrap text-gray-500">
                             {travelTime}
                           </span>
                         </div>
@@ -220,7 +220,7 @@ export function VenueSection({
                             <CardHeading className="font-semibold text-gray-900">
                               {name}
                             </CardHeading>
-                            <span className="bg-primary/8 text-primary rounded-full px-2 py-0.5 text-[0.65rem] font-medium tracking-wider uppercase">
+                            <span className="bg-primary/8 text-primary rounded-full px-2 py-0.5 text-[0.7rem] font-medium tracking-wider uppercase">
                               {category}
                             </span>
                           </div>
@@ -237,7 +237,7 @@ export function VenueSection({
           </div>
 
           <Reveal from="right" className="h-full">
-            <div className="from-brand-deep via-primary to-brand-hover h-full rounded-2xl bg-linear-to-br p-7 text-white shadow-xl sm:p-8">
+            <div className="from-brand-deep via-primary to-brand-hover h-full rounded-2xl bg-linear-to-br p-5 text-white shadow-xl sm:p-8">
               <GroupHeading className="text-brand-light text-2xl font-semibold tracking-tight">
                 Good to Know
               </GroupHeading>

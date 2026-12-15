@@ -144,7 +144,7 @@ export function AboutSection() {
         </div>
 
         <Reveal delay={100} className="mt-20">
-          <div className="from-primary to-brand-hover flex flex-col items-start justify-between gap-6 rounded-2xl bg-linear-to-r p-8 shadow-xl sm:p-10 md:flex-row md:items-center">
+          <div className="from-primary to-brand-hover flex flex-col items-start justify-between gap-6 rounded-2xl bg-linear-to-r p-6 shadow-xl sm:p-10 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <h3 className="text-brand-light text-2xl font-semibold tracking-tight">
                 {departmentHighlight.name}

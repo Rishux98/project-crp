@@ -26,9 +26,9 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal className={cn("mx-auto mb-14 max-w-3xl text-center", className)}>
-      <p className="text-primary flex items-center justify-center gap-3 text-sm font-medium tracking-[0.25em] uppercase">
+      <p className="text-primary flex items-center justify-center gap-3 text-xs font-medium tracking-[0.18em] uppercase sm:text-sm sm:tracking-[0.25em]">
         <span className="bg-brand-light h-px w-10" />
-        {eyebrow}
+        <span className="whitespace-nowrap">{eyebrow}</span>
         <span className="bg-brand-light h-px w-10" />
       </p>
       <Heading className="mt-4 text-4xl leading-tight font-light tracking-tight text-gray-800 sm:text-5xl">

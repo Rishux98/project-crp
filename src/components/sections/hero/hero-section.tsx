@@ -49,9 +49,16 @@ export function HeroSection() {
             {/* LEFT COLUMN: Unbolded Left-to-Middle Typography, Metadata & CTAs */}
             <div className="max-w-4xl lg:col-span-9">
               {/* Organiser line */}
-              <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.3em] text-[#E8C39E] uppercase sm:text-xs">
-                <span aria-hidden="true" className="h-px w-10 bg-[#E2B15B]" />
-                {siteConfig.organizer.department} · {siteConfig.venue}
+              <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] text-[#E8C39E] uppercase sm:text-xs sm:tracking-[0.3em]">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-[#E2B15B] sm:w-10"
+                />
+                <span>
+                  {siteConfig.organizer.department}
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="block sm:inline">{siteConfig.venue}</span>
+                </span>
               </p>
 
               {/* Short name (large) + full conference title */}
@@ -88,7 +95,7 @@ export function HeroSection() {
                       <Icon className="size-4 text-[#F3C69F]" />
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-[10px] font-medium tracking-[0.16em] text-[#DFC4B0] uppercase">
+                      <dt className="text-[11px] font-medium tracking-[0.16em] text-[#DFC4B0] uppercase">
                         {label}
                       </dt>
                       <dd className="truncate text-sm font-normal text-white sm:text-base">

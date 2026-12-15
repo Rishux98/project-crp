@@ -56,7 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <Navbar />
-        <main className="relative isolate flex-1">
+        {/* Clip sideways: cards that slide in from the left/right must not widen the page */}
+        <main className="relative isolate flex-1 overflow-x-clip">
           <ContourBackground />
           {children}
         </main>

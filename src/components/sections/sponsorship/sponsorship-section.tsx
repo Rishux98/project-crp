@@ -48,7 +48,7 @@ export function SponsorshipSection({
 
         {/* Invitation to sponsor */}
         <Reveal delay={100} className="mt-24">
-          <div className="from-primary to-brand-hover relative isolate overflow-hidden rounded-2xl bg-linear-to-r p-8 shadow-xl sm:p-10">
+          <div className="from-primary to-brand-hover relative isolate overflow-hidden rounded-2xl bg-linear-to-r p-6 shadow-xl sm:p-10">
             <Handshake
               aria-hidden="true"
               className="text-brand-light/10 absolute -right-6 -bottom-8 -z-10 size-48"
@@ -64,9 +64,9 @@ export function SponsorshipSection({
               </div>
               <a
                 href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(`Sponsorship – ${siteConfig.shortName} ${siteConfig.year}`)}`}
-                className="bg-brand-light text-rock hover:bg-brand-soft inline-flex shrink-0 items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold tracking-[0.12em] uppercase shadow-md transition-colors"
+                className="bg-brand-light text-rock hover:bg-brand-soft inline-flex shrink-0 items-center gap-2 rounded-lg px-5 py-3 text-xs font-semibold tracking-wider uppercase shadow-md transition-colors sm:px-6 sm:text-sm sm:tracking-[0.12em]"
               >
-                <Mail className="size-4" />
+                <Mail className="size-4 shrink-0" />
                 {sponsorCallToAction.label}
               </a>
             </div>

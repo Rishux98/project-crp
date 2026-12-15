@@ -41,7 +41,7 @@ export function AccommodationSection({
                 >
                   <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                     {/* Maroon header band */}
-                    <div className="from-brand-deep via-primary to-brand-hover flex items-center gap-4 bg-linear-to-br px-6 py-5 text-white">
+                    <div className="from-brand-deep via-primary to-brand-hover grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 bg-linear-to-br px-5 py-5 text-white sm:px-6 lg:grid-cols-[auto_1fr_auto]">
                       <span className="text-brand-light flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
                         <Icon className="size-6" />
                       </span>
@@ -50,16 +50,16 @@ export function AccommodationSection({
                           {title}
                         </CardHeading>
                         <p className="text-brand-soft mt-0.5 flex items-center gap-1.5 text-sm">
-                          <MapPin className="size-3.5" />
+                          <MapPin className="size-3.5 shrink-0" />
                           {location}
                         </p>
                       </div>
-                      <span className="bg-brand-light text-rock ml-auto shrink-0 self-start rounded-full px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase">
+                      <span className="bg-brand-light text-rock col-span-2 justify-self-start rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wider uppercase lg:col-span-1 lg:self-start">
                         {tag}
                       </span>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="mb-6 text-sm leading-relaxed text-gray-600">
                         {description}
                       </p>
