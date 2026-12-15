@@ -2,7 +2,8 @@
 export interface ContactPerson {
   name: string;
   role: string;
-  // Leave empty until confirmed; "To be announced" is shown instead.
+  affiliation?: string;
+  // Leave empty until confirmed; nothing is shown in their place.
   email?: string;
   phone?: string;
 }
